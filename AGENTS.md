@@ -24,6 +24,8 @@ Execute sempre a partir da raiz do repositório:
   ./scripts/gates.sh
   ```
 
+- **Portas e cópias em paralelo:** `API_PORT` (padrão `3001`) e `WEB_PORT` (padrão `3000`) trocam as portas do host; com `COMPOSE_PROJECT_NAME` distinto, duas cópias (worktrees) sobem juntas, ex.: `COMPOSE_PROJECT_NAME=catraca-f04 API_PORT=3101 WEB_PORT=3100 ./scripts/up.sh` (use o mesmo `COMPOSE_PROJECT_NAME` no `down.sh` e no `gates.sh`).
+
 - **Segredos locais:** `up.sh`, `down.sh` e `gates.sh` geram automaticamente, via `scripts/ensure-env.sh`, um `.env` local (fora do git) com `POSTGRES_PASSWORD` e `JWT_SECRET` aleatórios quando ele não existe e o reaproveitam depois, porque o volume do Postgres guarda a senha da primeira inicialização.
 
 ## Credenciais da Seed e Parceiro

@@ -6,6 +6,9 @@ cd "$ROOT_DIR"
 
 "$ROOT_DIR/scripts/ensure-env.sh"
 
+export API_PORT="${API_PORT:-3001}"
+export WEB_PORT="${WEB_PORT:-3000}"
+
 compose_cmd() {
   if docker compose version >/dev/null 2>&1; then
     docker compose "$@"
@@ -20,9 +23,9 @@ compose_cmd() {
 echo "[catraca] Subindo servicos (db, api, web)..."
 compose_cmd up -d --build db api web
 
-echo "[catraca] Aguardando API em http://localhost:3001/health..."
+echo "[catraca] Aguardando API em http://localhost:${API_PORT}/health..."
 for i in $(seq 1 45); do
-  if curl -fsS http://localhost:3001/health >/dev/null 2>&1; then
+  if curl -fsS http://localhost:${API_PORT}/health >/dev/null 2>&1; then
     break
   fi
   if [ "$i" -eq 45 ]; then
@@ -36,9 +39,9 @@ done
 echo "[catraca] Executando migrations e seed idempotente..."
 compose_cmd exec -T api node dist/db/migrate-and-seed.js
 
-echo "[catraca] Aguardando Web em http://localhost:3000..."
+echo "[catraca] Aguardando Web em http://localhost:${WEB_PORT}..."
 for i in $(seq 1 30); do
-  if curl -fsS http://localhost:3000 >/dev/null 2>&1; then
+  if curl -fsS http://localhost:${WEB_PORT} >/dev/null 2>&1; then
     break
   fi
   if [ "$i" -eq 30 ]; then
@@ -50,5 +53,5 @@ for i in $(seq 1 30); do
 done
 
 echo "[catraca] Ambiente pronto:"
-echo "  WEB: http://localhost:3000"
-echo "  API: http://localhost:3001"
+echo "  WEB: http://localhost:${WEB_PORT}"
+echo "  API: http://localhost:${API_PORT}"

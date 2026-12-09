@@ -17,7 +17,7 @@ services:
     build:
       context: ./api
     ports:
-      - "3001:3001"
+      - "${API_PORT:-3001}:3001"
     depends_on:
       db:
         condition: service_healthy
@@ -42,7 +42,7 @@ services:
     build:
       context: ./web
     ports:
-      - "3000:80"
+      - "${WEB_PORT:-3000}:80"
     depends_on:
       api:
         condition: service_healthy
