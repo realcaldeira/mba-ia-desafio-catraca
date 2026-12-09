@@ -1,0 +1,47 @@
+{
+  "project": "catraca",
+  "features": [
+    {
+      "id": "F01",
+      "name": "identidade-e-acesso",
+      "wave": 1,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    {
+      "id": "F02",
+      "name": "gestao-de-eventos-e-vitrine",
+      "wave": 2,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    {
+      "id": "F03",
+      "name": "compras-gateway-e-concorrencia",
+      "wave": 3,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    {
+      "id": "F04",
+      "name": "api-de-parceiros",
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    {
+      "id": "F05",
+      "name": "checkin-e-painel",
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    {
+      "id": "F06",
+      "name": "cancelamento-de-eventos",
+      "wave": 5,
+      "status": "pending",
+      "latestEvaluationReport": null
+    }
+  ]
+}

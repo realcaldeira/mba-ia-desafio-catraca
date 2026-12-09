@@ -1,0 +1,11 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catraca - Plataforma de venda de ingressos para eventos pequenos",
+  "scripts": {
+    "up": "./scripts/up.sh",
+    "down": "./scripts/down.sh",
+    "gates": "./scripts/gates.sh"
+  }
+}

@@ -1,0 +1,91 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: catraca
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD ou rode ./scripts/up.sh para gerar o .env}
+    volumes:
+      - catraca_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./api
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgres://catraca:${POSTGRES_PASSWORD}@db:5432/catraca
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET ou rode ./scripts/up.sh para gerar o .env}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-key-dev-2026}
+      GATEWAY_MODE: simulated
+      GATEWAY_FAST_MIN_MS: ${GATEWAY_FAST_MIN_MS:-2000}
+      GATEWAY_FAST_MAX_MS: ${GATEWAY_FAST_MAX_MS:-3500}
+      GATEWAY_SLOW_MIN_MS: ${GATEWAY_SLOW_MIN_MS:-31000}
+      GATEWAY_SLOW_MAX_MS: ${GATEWAY_SLOW_MAX_MS:-36000}
+      GATEWAY_POLL_MS: ${GATEWAY_POLL_MS:-400}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3001/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 2s
+      timeout: 5s
+      retries: 25
+
+  web:
+    build:
+      context: ./web
+    ports:
+      - "3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  db-test:
+    profiles: ["test"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: catraca_test
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD ou rode ./scripts/up.sh para gerar o .env}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  api-test:
+    profiles: ["test"]
+    build:
+      context: ./api
+      target: builder
+    depends_on:
+      db-test:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://catraca:${POSTGRES_PASSWORD}@db-test:5432/catraca_test
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET ou rode ./scripts/up.sh para gerar o .env}
+      PARTNER_API_KEY: catraca-partner-key-dev-2026
+      GATEWAY_MODE: simulated
+      GATEWAY_FAST_MIN_MS: 120
+      GATEWAY_FAST_MAX_MS: 220
+      GATEWAY_SLOW_MIN_MS: 1200
+      GATEWAY_SLOW_MAX_MS: 1500
+      GATEWAY_POLL_MS: 50
+
+  web-test:
+    profiles: ["test"]
+    build:
+      context: ./web
+      target: builder
+
+volumes:
+  catraca_pgdata:
