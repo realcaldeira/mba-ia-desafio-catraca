@@ -5,8 +5,8 @@
       "id": "F01",
       "name": "identidade-e-acesso",
       "wave": 1,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F01-identidade-e-acesso/evaluations/eval-01.md"
     },
     {
       "id": "F02",
