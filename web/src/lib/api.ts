@@ -47,3 +47,46 @@ export function formatBrl(cents: number): string {
   const value = (cents / 100).toFixed(2).replace('.', ',');
   return `R$ ${value}`;
 }
+
+export function formatCentsForInput(cents: number): string {
+  return (cents / 100).toFixed(2).replace('.', ',');
+}
+
+export function parseBrlInputToCents(raw: string): number {
+  const cleaned = raw.replace(/R\$/gi, '').trim();
+  const normalized =
+    cleaned.includes(',') && cleaned.includes('.')
+      ? cleaned.replace(/\./g, '').replace(',', '.')
+      : cleaned.replace(',', '.');
+  const num = Number(normalized);
+  if (!Number.isFinite(num) || num <= 0) {
+    return 0;
+  }
+  return Math.round(num * 100);
+}
+
+export function toDatetimeLocalValue(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) {
+    return '';
+  }
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+export function formatDateTimeBr(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) {
+    return iso;
+  }
+  return d.toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short'
+  });
+}
+
+export function translateEventStatus(status: 'draft' | 'published' | 'cancelled'): string {
+  if (status === 'draft') return 'Rascunho';
+  if (status === 'published') return 'Publicado';
+  return 'Cancelado';
+}

@@ -1,8 +1,56 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { apiRequest, formatBrl, formatDateTimeBr } from '../lib/api';
+
+export interface PublicEvent {
+  id: string;
+  name: string;
+  startsAt: string;
+  location: string;
+  capacity: number;
+  priceCents: number;
+  availableSeats: number;
+}
+
 export function ShowcasePage() {
+  const [events, setEvents] = useState<PublicEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    apiRequest<{ events: PublicEvent[] }>('/api/events')
+      .then((res) => setEvents(res.events))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
-    <div className="card">
+    <div>
       <h1>Eventos disponíveis</h1>
-      <p>Vitrine Catraca.</p>
+      {loading ? (
+        <p>Carregando eventos...</p>
+      ) : events.length === 0 ? (
+        <div className="card">
+          <p>Nenhum evento publicado no momento.</p>
+        </div>
+      ) : (
+        <div className="grid">
+          {events.map((event) => (
+            <div key={event.id} className="card">
+              <h2>{event.name}</h2>
+              <p>Data: {formatDateTimeBr(event.startsAt)}</p>
+              <p>Local: {event.location}</p>
+              <p>Preço: {formatBrl(event.priceCents)}</p>
+              <p>
+                {event.availableSeats > 0
+                  ? `Vagas disponíveis: ${event.availableSeats}`
+                  : 'Ingressos esgotados'}
+              </p>
+              <Link to={`/events/${event.id}`} className="btn">
+                Ver evento
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

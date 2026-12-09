@@ -3,6 +3,7 @@ import Fastify, { FastifyInstance } from 'fastify';
 import { requireOrganizer, requirePartnerApiKey } from './auth/middlewares.js';
 import { pool } from './db/pool.js';
 import { authRoutes } from './routes/auth.routes.js';
+import { eventsRoutes } from './routes/events.routes.js';
 
 export function buildApp(): FastifyInstance {
   const app = Fastify({ logger: false });
@@ -15,6 +16,7 @@ export function buildApp(): FastifyInstance {
   });
 
   app.register(authRoutes);
+  app.register(eventsRoutes);
 
   app.get('/api/organizer/ping', { preHandler: requireOrganizer }, async (request) => {
     return { ok: true, organizerId: request.authUser?.id };
