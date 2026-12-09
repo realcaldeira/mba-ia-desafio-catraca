@@ -75,9 +75,10 @@ describe('F02 - Gestao de Eventos e Vitrine', () => {
     expect(vitrineAfter.json().events).toHaveLength(1);
     expect(vitrineAfter.json().events[0].id).toBe(created.id);
     expect(vitrineAfter.json().events[0].availableSeats).toBe(2);
+    expect(vitrineAfter.json().events[0].priceCents).toBe(10000);
   });
 
-  it('rejeita data no passado na criacao e edicao e valida lotacao/preco (R01)', async () => {
+  it('rejeita data no passado na criacao e edicao e valida lotacao/preco (R01, R03)', async () => {
     const cookieA = await loginAs(app, 'org-a@catraca.local', 'SenhaOrgA123!');
 
     const badDate = await app.inject({
@@ -94,6 +95,34 @@ describe('F02 - Gestao de Eventos e Vitrine', () => {
     });
     expect(badDate.statusCode).toBe(422);
 
+    const badCapacity = await app.inject({
+      method: 'POST',
+      url: '/api/organizer/events',
+      cookies: { catraca_token: cookieA },
+      payload: {
+        name: 'Zero Cap',
+        startsAt: futureIso(10),
+        location: 'Bar',
+        capacity: 0,
+        priceCents: 5000
+      }
+    });
+    expect(badCapacity.statusCode).toBe(422);
+
+    const badPrice = await app.inject({
+      method: 'POST',
+      url: '/api/organizer/events',
+      cookies: { catraca_token: cookieA },
+      payload: {
+        name: 'Zero Price',
+        startsAt: futureIso(10),
+        location: 'Bar',
+        capacity: 10,
+        priceCents: 0
+      }
+    });
+    expect(badPrice.statusCode).toBe(422);
+
     const created = await app.inject({
       method: 'POST',
       url: '/api/organizer/events',
@@ -102,8 +131,8 @@ describe('F02 - Gestao de Eventos e Vitrine', () => {
         name: 'Amanha',
         startsAt: futureIso(10),
         location: 'Bar',
-        capacity: 10,
-        priceCents: 5000
+        capacity: 2,
+        priceCents: 10000
       }
     });
     const eventId = created.json().event.id;
@@ -116,11 +145,56 @@ describe('F02 - Gestao de Eventos e Vitrine', () => {
         name: 'Amanha',
         startsAt: pastIso(1),
         location: 'Bar',
-        capacity: 10,
-        priceCents: 5000
+        capacity: 2,
+        priceCents: 10000
       }
     });
     expect(badEdit.statusCode).toBe(422);
+
+    const badEditCapacity = await app.inject({
+      method: 'PUT',
+      url: `/api/organizer/events/${eventId}`,
+      cookies: { catraca_token: cookieA },
+      payload: {
+        name: 'Amanha',
+        startsAt: futureIso(10),
+        location: 'Bar',
+        capacity: 0,
+        priceCents: 10000
+      }
+    });
+    expect(badEditCapacity.statusCode).toBe(422);
+
+    const badEditPrice = await app.inject({
+      method: 'PUT',
+      url: `/api/organizer/events/${eventId}`,
+      cookies: { catraca_token: cookieA },
+      payload: {
+        name: 'Amanha',
+        startsAt: futureIso(10),
+        location: 'Bar',
+        capacity: 2,
+        priceCents: 0
+      }
+    });
+    expect(badEditPrice.statusCode).toBe(422);
+
+    const validEdit = await app.inject({
+      method: 'PUT',
+      url: `/api/organizer/events/${eventId}`,
+      cookies: { catraca_token: cookieA },
+      payload: {
+        name: 'Amanha Editado',
+        startsAt: futureIso(12),
+        location: 'Bar Novo',
+        capacity: 3,
+        priceCents: 15000
+      }
+    });
+    expect(validEdit.statusCode).toBe(200);
+    expect(validEdit.json().event.name).toBe('Amanha Editado');
+    expect(validEdit.json().event.capacity).toBe(3);
+    expect(validEdit.json().event.priceCents).toBe(15000);
   });
 
   it('isola eventos entre organizadores, participante e visitante (R13, CF-01)', async () => {
