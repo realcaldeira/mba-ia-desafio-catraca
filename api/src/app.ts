@@ -1,0 +1,28 @@
+import cookie from '@fastify/cookie';
+import Fastify, { FastifyInstance } from 'fastify';
+import { requireOrganizer, requirePartnerApiKey } from './auth/middlewares.js';
+import { pool } from './db/pool.js';
+import { authRoutes } from './routes/auth.routes.js';
+
+export function buildApp(): FastifyInstance {
+  const app = Fastify({ logger: false });
+
+  app.register(cookie);
+
+  app.get('/health', async (_request, reply) => {
+    await pool.query('SELECT 1');
+    return reply.code(200).send({ status: 'ok' });
+  });
+
+  app.register(authRoutes);
+
+  app.get('/api/organizer/ping', { preHandler: requireOrganizer }, async (request) => {
+    return { ok: true, organizerId: request.authUser?.id };
+  });
+
+  app.get('/api/partner/ping', { preHandler: requirePartnerApiKey }, async () => {
+    return { ok: true };
+  });
+
+  return app;
+}
