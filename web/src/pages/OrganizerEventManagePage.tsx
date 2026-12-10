@@ -31,6 +31,10 @@ export function OrganizerEventManagePage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+
   function syncForm(ev: OrganizerEvent) {
     setName(ev.name);
     setStartsAt(toDatetimeLocalValue(ev.startsAt));
@@ -71,6 +75,8 @@ export function OrganizerEventManagePage() {
   }
 
   useEffect(() => {
+    setConfirmingCancel(false);
+    setCancelError(null);
     void loadEvent();
   }, [eventId]);
 
@@ -99,6 +105,32 @@ export function OrganizerEventManagePage() {
       await loadDashboard();
     } catch {
       setError('Não foi possível publicar o evento.');
+    }
+  }
+
+  async function handleCancelEvent() {
+    if (!eventId) return;
+    setCancelling(true);
+    setCancelError(null);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await apiRequest<{ event: OrganizerEvent }>(
+        `/api/organizer/events/${eventId}/cancel`,
+        { method: 'POST' }
+      );
+      setEvent(res.event);
+      setConfirmingCancel(false);
+      await loadDashboard();
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'event_cannot_be_cancelled') {
+        setCancelError('Só é possível cancelar um evento publicado.');
+        await loadEvent();
+      } else {
+        setCancelError('Não foi possível cancelar o evento.');
+      }
+    } finally {
+      setCancelling(false);
     }
   }
 
@@ -161,6 +193,55 @@ export function OrganizerEventManagePage() {
           <button type="button" className="btn" onClick={handlePublish}>
             Publicar evento
           </button>
+        )}
+        {event.status === 'published' && (
+          <div className="cancel-area">
+            {cancelError && <div className="alert-error">{cancelError}</div>}
+            {!confirmingCancel ? (
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={() => {
+                  setCancelError(null);
+                  setConfirmingCancel(true);
+                }}
+              >
+                Cancelar evento
+              </button>
+            ) : (
+              <div className="alert-error" role="alertdialog" aria-labelledby="cancel-confirm-text">
+                <p id="cancel-confirm-text" className="cancel-confirm-text">
+                  Tem certeza que deseja cancelar este evento? Esta ação é irreversível:
+                  confirmados serão estornados, pendentes serão cancelados e o evento sairá da
+                  vitrine e da API de parceiros.
+                </p>
+                <div className="cancel-actions">
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    disabled={cancelling}
+                    onClick={handleCancelEvent}
+                  >
+                    {cancelling ? 'Cancelando...' : 'Confirmar cancelamento'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={cancelling}
+                    onClick={() => setConfirmingCancel(false)}
+                  >
+                    Voltar
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+        {event.status === 'cancelled' && (
+          <div className="alert-error cancel-area" role="status">
+            Evento cancelado. Esta ação é irreversível: o evento não pode ser editado nem
+            republicado.
+          </div>
         )}
       </div>
 
