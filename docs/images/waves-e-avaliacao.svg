@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#14141F"/>
+    </linearGradient>
+    <linearGradient id="cIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221F4A"/>
+      <stop offset="100%" stop-color="#171534"/>
+    </linearGradient>
+    <linearGradient id="cMint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E332B"/>
+      <stop offset="100%" stop-color="#09221D"/>
+    </linearGradient>
+    <linearGradient id="cRose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E1422"/>
+      <stop offset="100%" stop-color="#280D16"/>
+    </linearGradient>
+    <linearGradient id="cZinc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F1F26"/>
+      <stop offset="100%" stop-color="#14141A"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.42"/>
+    </filter>
+    <marker id="arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="520" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#101018" fill-opacity="0.92"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="30" y="19" width="137.2" height="22" rx="11" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-width="1"/>
+  <text x="98.6" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">ENTREGA EM WAVES</text>
+  <text x="181.2" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#FAFAFA">Catraca — 6 Features em 5 Waves com Execução Paralela e Avaliação Independente</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#A1A1AA">Cada feature possui spec.md, plan.md, contract.md e relatório imutável em evaluations/ gerado por avaliador em worktree isolada</text>
+
+<g filter="url(#sh)">
+  <rect x="32" y="174" width="210" height="112" rx="11" fill="url(#cIndigo)" stroke="#818CF8" stroke-width="1.5"/>
+<rect x="44" y="186" width="52.400000000000006" height="19" rx="5" fill="#09090B"/><text x="70.2" y="199" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#818CF8">WAVE 1</text>
+  <text x="230" y="199" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">main</text>
+  <text x="44" y="226" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F01</text>
+  <text x="44" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">Identidade e acesso</text>
+  <text x="44" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✓ eval-02.md</text>
+</g>
+<path d="M 242 230 L 274 230" stroke="#818CF8" stroke-width="2" fill="none" marker-end="url(#arrI)"/>
+<g filter="url(#sh)">
+  <rect x="278" y="174" width="218" height="112" rx="11" fill="url(#cZinc)" stroke="#F59E0B" stroke-width="1.5"/>
+<rect x="290" y="186" width="52.400000000000006" height="19" rx="5" fill="#09090B"/><text x="316.2" y="199" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#F59E0B">WAVE 2</text>
+  <text x="484" y="199" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">main</text>
+  <text x="290" y="226" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F02</text>
+  <text x="290" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">Eventos e vitrine</text>
+  <text x="290" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✗ eval-01 → ✓ eval-02</text>
+</g>
+<path d="M 496 230 L 528 230" stroke="#818CF8" stroke-width="2" fill="none" marker-end="url(#arrI)"/>
+<g filter="url(#sh)">
+  <rect x="532" y="174" width="224" height="112" rx="11" fill="url(#cMint)" stroke="#34D399" stroke-width="1.5"/>
+<rect x="544" y="186" width="52.400000000000006" height="19" rx="5" fill="#09090B"/><text x="570.2" y="199" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#34D399">WAVE 3</text>
+  <text x="744" y="199" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">main</text>
+  <text x="544" y="226" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F03</text>
+  <text x="544" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">Compras e concorrência</text>
+  <text x="544" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✓ eval-01.md</text>
+</g>
+<path d="M 756 230 C 782 230, 774 164, 804 164" stroke="#FB7185" stroke-width="2" fill="none" marker-end="url(#arrR)"/>
+<path d="M 756 230 C 782 230, 774 296, 804 296" stroke="#34D399" stroke-width="2" fill="none" marker-end="url(#arrM)"/>
+<rect x="794" y="100" width="234" height="264" rx="14" fill="#181224" fill-opacity="0.7" stroke="#FB7185" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="911" y="118" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FDA4AF">WAVE 4 · PARALELA (2 BRANCHES)</text>
+<g filter="url(#sh)">
+  <rect x="808" y="128" width="206" height="104" rx="11" fill="url(#cRose)" stroke="#FB7185" stroke-width="1.5"/>
+<rect x="820" y="140" width="78.0" height="19" rx="5" fill="#09090B"/><text x="859.0" y="153" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB7185">PARALELA A</text>
+  <text x="1002" y="153" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">merge 039d719</text>
+  <text x="820" y="180" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F04</text>
+  <text x="820" y="200" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">API de parceiros</text>
+  <text x="820" y="222" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✓ eval-01.md</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="808" y="246" width="206" height="104" rx="11" fill="url(#cMint)" stroke="#34D399" stroke-width="1.5"/>
+<rect x="820" y="258" width="78.0" height="19" rx="5" fill="#09090B"/><text x="859.0" y="271" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#34D399">PARALELA B</text>
+  <text x="1002" y="271" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">merge 46d6a7d</text>
+  <text x="820" y="298" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F05</text>
+  <text x="820" y="318" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">Check-in e painel</text>
+  <text x="820" y="340" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✓ eval-01.md</text>
+</g>
+<path d="M 1014 180 C 1038 180, 1034 230, 1054 230" stroke="#FB7185" stroke-width="2" fill="none" marker-end="url(#arrR)"/>
+<path d="M 1014 298 C 1038 298, 1034 230, 1054 230" stroke="#34D399" stroke-width="2" fill="none" marker-end="url(#arrM)"/>
+<g filter="url(#sh)">
+  <rect x="1058" y="174" width="192" height="112" rx="11" fill="url(#cIndigo)" stroke="#818CF8" stroke-width="1.5"/>
+<rect x="1070" y="186" width="52.400000000000006" height="19" rx="5" fill="#09090B"/><text x="1096.2" y="199" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#818CF8">WAVE 5</text>
+  <text x="1238" y="199" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A1A1AA">merge 8bb68ff</text>
+  <text x="1070" y="226" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FAFAFA">F06</text>
+  <text x="1070" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E4E4E7">Cancelamento</text>
+  <text x="1070" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#6EE7B7">✓ eval-01.md</text>
+</g>
+<rect x="32" y="394" width="1218" height="100" rx="12" fill="#12121B" stroke="#34D399" stroke-width="1.3"/>
+<rect x="50" y="410" width="231.60000000000002" height="19" rx="5" fill="#064E3B"/><text x="165.8" y="423" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6EE7B7">AVALIAÇÃO ISOLADA DO IMPLEMENTADOR</text>
+<text x="50" y="444" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#D4D4D8">• Implementador e avaliador operam em sessões separadas, em worktree e Docker Compose próprios (COMPOSE_PROJECT_NAME + portas distintas).</text>
+<text x="50" y="461" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#D4D4D8">• O avaliador lê apenas PRD, spec, plano, contrato e enunciado, executa ./scripts/gates.sh e cada item do contrato, e grava o veredito imutável em eval-0N.md.</text>
+<text x="50" y="478" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#D4D4D8">• Reprovações geram correção e novo relatório (ex.: F02 reprovou em eval-01.md e aprovou em eval-02.md). Estado rastreado em state.json.</text>
+</svg>

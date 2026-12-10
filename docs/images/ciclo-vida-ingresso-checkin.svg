@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#14141F"/>
+    </linearGradient>
+    <linearGradient id="cIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221F4A"/>
+      <stop offset="100%" stop-color="#171534"/>
+    </linearGradient>
+    <linearGradient id="cMint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E332B"/>
+      <stop offset="100%" stop-color="#09221D"/>
+    </linearGradient>
+    <linearGradient id="cRose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E1422"/>
+      <stop offset="100%" stop-color="#280D16"/>
+    </linearGradient>
+    <linearGradient id="cZinc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F1F26"/>
+      <stop offset="100%" stop-color="#14141A"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.42"/>
+    </filter>
+    <marker id="arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="560" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#101018" fill-opacity="0.92"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="30" y="19" width="122.8" height="22" rx="11" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-width="1"/>
+  <text x="91.4" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">REGRAS R01–R13</text>
+  <text x="166.8" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#FAFAFA">Estados de Evento/Ingresso &amp; Validação Estrita de Check-in (R10)</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#A1A1AA">Regras inegociáveis do produto Catraca implementadas de ponta a ponta e validadas em gates automatizados</text>
+
+<rect x="30" y="102" width="600" height="430" rx="14" fill="#12121B" stroke="#818CF8" stroke-width="1.5"/>
+<rect x="48" y="118" width="174.0" height="19" rx="5" fill="#312E81"/><text x="135.0" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C7D2FE">ESTADOS · R02 · R08 · R11</text>
+<text x="242" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#FAFAFA">Ciclo de Vida do Evento e do Ingresso</text>
+<text x="48" y="166" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A1A1AA">EVENTO (transição irreversível ao cancelar)</text>
+<rect x="48" y="178" width="150" height="58" rx="9" fill="url(#cZinc)" stroke="#71717A" stroke-width="1.3"/>
+<text x="123" y="203" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FAFAFA">draft</text>
+<text x="123" y="221" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#A1A1AA">Oculto da vitrine</text>
+<path d="M 198 207 L 236 207" stroke="#34D399" stroke-width="2" fill="none" marker-end="url(#arrM)"/>
+<rect x="240" y="178" width="170" height="58" rx="9" fill="url(#cMint)" stroke="#34D399" stroke-width="1.4"/>
+<text x="325" y="203" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6EE7B7">published</text>
+<text x="325" y="221" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#D1FAE5">Vitrine + API + compras</text>
+<path d="M 410 207 L 448 207" stroke="#FB7185" stroke-width="2" fill="none" marker-end="url(#arrR)"/>
+<rect x="452" y="178" width="160" height="58" rx="9" fill="url(#cRose)" stroke="#FB7185" stroke-width="1.4"/>
+<text x="532" y="203" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FDA4AF">cancelled</text>
+<text x="532" y="221" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#FFE4E6">Irreversível (404)</text>
+<text x="48" y="274" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A1A1AA">INGRESSO (status exibidos em pt-BR · R09)</text>
+<rect x="48" y="294" width="144" height="74" rx="10" fill="url(#cIndigo)" stroke="#818CF8" stroke-width="1.5"/>
+<text x="120" y="321" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#C7D2FE">pending</text>
+<text x="120" y="339" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#E0E7FF">pendente (202)</text>
+<text x="120" y="355" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A5B4FC">Já ocupa vaga</text>
+<path d="M 192 314 L 250 314" stroke="#34D399" stroke-width="2" fill="none" marker-end="url(#arrM)"/>
+<rect x="254" y="286" width="150" height="58" rx="9" fill="url(#cMint)" stroke="#34D399" stroke-width="1.4"/>
+<text x="329" y="311" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6EE7B7">confirmed</text>
+<text x="329" y="328" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#D1FAE5">confirmado (check-in)</text>
+<path d="M 404 314 L 448 314" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#arrR)"/>
+<rect x="452" y="286" width="160" height="58" rx="9" fill="url(#cRose)" stroke="#FB7185" stroke-width="1.3"/>
+<text x="532" y="311" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FDA4AF">refunded</text>
+<text x="532" y="328" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#FFE4E6">estornado (se cancelar)</text>
+<path d="M 192 346 C 222 346, 222 384, 250 384" stroke="#FB7185" stroke-width="1.8" fill="none" marker-end="url(#arrR)"/>
+<rect x="254" y="356" width="150" height="56" rx="9" fill="url(#cZinc)" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="329" y="380" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FCD34D">refused</text>
+<text x="329" y="397" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#FEF3C7">recusado (libera vaga)</text>
+<path d="M 120 368 L 120 456 L 250 456" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#arrR)"/>
+<rect x="254" y="426" width="358" height="58" rx="9" fill="url(#cRose)" stroke="#FB7185" stroke-width="1.3"/>
+<text x="270" y="450" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FDA4AF">cancelled (cancelado em até 10s)</text>
+<text x="270" y="468" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#FFE4E6">Resposta tardia do gateway nunca reverte cancelamento</text>
+<rect x="652" y="102" width="598" height="430" rx="14" fill="#12121B" stroke="#34D399" stroke-width="1.5"/>
+<rect x="670" y="118" width="103.60000000000001" height="19" rx="5" fill="#064E3B"/><text x="721.8" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6EE7B7">CHECK-IN · R10</text>
+<text x="794" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#FAFAFA">Ordem Exata de Avaliação no Check-in</text>
+<rect x="670" y="156" width="562" height="62" rx="10" fill="#3E1422" stroke="#FB7185" stroke-width="1.3"/>
+<circle cx="698" cy="187" r="15" fill="#09090B" stroke="#FB7185" stroke-width="1.6"/>
+<text x="698" y="191.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#FB7185">1</text>
+<text x="726" y="181" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FAFAFA">Código inexistente ou de outro evento</text>
+<text x="726" y="201" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FB7185">→ "Ingresso inválido para este evento"</text>
+<rect x="670" y="228" width="562" height="62" rx="10" fill="#3E1422" stroke="#FB7185" stroke-width="1.3"/>
+<circle cx="698" cy="259" r="15" fill="#09090B" stroke="#FB7185" stroke-width="1.6"/>
+<text x="698" y="263.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#FB7185">2</text>
+<text x="726" y="253" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FAFAFA">Evento cancelado</text>
+<text x="726" y="273" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FB7185">→ "Evento cancelado"</text>
+<rect x="670" y="300" width="562" height="62" rx="10" fill="#3B2611" stroke="#F59E0B" stroke-width="1.3"/>
+<circle cx="698" cy="331" r="15" fill="#09090B" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="698" y="335.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#F59E0B">3</text>
+<text x="726" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FAFAFA">Ingresso ainda não confirmado (pending / refused / refunded)</text>
+<text x="726" y="345" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F59E0B">→ "Ingresso não confirmado"</text>
+<rect x="670" y="372" width="562" height="62" rx="10" fill="#3B2611" stroke="#F59E0B" stroke-width="1.3"/>
+<circle cx="698" cy="403" r="15" fill="#09090B" stroke="#F59E0B" stroke-width="1.6"/>
+<text x="698" y="407.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#F59E0B">4</text>
+<text x="726" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FAFAFA">Ingresso já utilizado anteriormente</text>
+<text x="726" y="417" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F59E0B">→ "Ingresso já utilizado"</text>
+<rect x="670" y="444" width="562" height="62" rx="10" fill="#0E332B" stroke="#34D399" stroke-width="1.3"/>
+<circle cx="698" cy="475" r="15" fill="#09090B" stroke="#34D399" stroke-width="1.6"/>
+<text x="698" y="479.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#34D399">5</text>
+<text x="726" y="469" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FAFAFA">Todas as verificações aprovadas</text>
+<text x="726" y="489" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#34D399">→ "Entrada liberada"</text>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#14141F"/>
+    </linearGradient>
+    <linearGradient id="cIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#221F4A"/>
+      <stop offset="100%" stop-color="#171534"/>
+    </linearGradient>
+    <linearGradient id="cMint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E332B"/>
+      <stop offset="100%" stop-color="#09221D"/>
+    </linearGradient>
+    <linearGradient id="cRose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E1422"/>
+      <stop offset="100%" stop-color="#280D16"/>
+    </linearGradient>
+    <linearGradient id="cZinc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F1F26"/>
+      <stop offset="100%" stop-color="#14141A"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.42"/>
+    </filter>
+    <marker id="arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="680" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#101018" fill-opacity="0.92"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="30" y="19" width="144.4" height="22" rx="11" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-width="1"/>
+  <text x="102.2" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">ARQUITETURA &amp; R07</text>
+  <text x="188.4" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#FAFAFA">Catraca — Fluxo de Compra Concorrente e Gateway Assíncrono</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#A1A1AA">Fastify 5 + TypeScript + PostgreSQL 16 (pg, SQL explícito) + React 19 / Nginx · Zero overbooking sob rajada</text>
+
+<g filter="url(#sh)">
+  <rect x="34" y="114" width="268" height="148" rx="12" fill="url(#cIndigo)" stroke="#818CF8" stroke-width="1.5"/>
+<rect x="48" y="128" width="135.60000000000002" height="19" rx="5" fill="#312E81"/><text x="115.80000000000001" y="141" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C7D2FE">CANAL 1 · WEB :3000</text>
+  <text x="48" y="166" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FAFAFA">Vitrine &amp; Painel (React 19)</text>
+<text x="48" y="186.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">Vite + TypeScript servida por Nginx</text>
+<text x="48" y="201.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">Vitrine, Meus Ingressos (JWT)</text>
+<text x="48" y="217.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">Painel do Organizador, Check-in</text>
+<text x="48" y="232.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">e Cancelamento (R04, R12, R13)</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="34" y="294" width="268" height="148" rx="12" fill="url(#cZinc)" stroke="#FB7185" stroke-width="1.5"/>
+<rect x="48" y="308" width="135.60000000000002" height="19" rx="5" fill="#881337"/><text x="115.80000000000001" y="321" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FECDD3">CANAL 2 · PARCEIROS</text>
+  <text x="48" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FAFAFA">API de Parceiros</text>
+<text x="48" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#FFE4E6">$API/api/partner/...</text>
+<text x="48" y="381.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#FFE4E6">Auth via cabeçalho X-Api-Key</text>
+<text x="48" y="397.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#FFE4E6">Mesmas regras de estoque e</text>
+<text x="48" y="412.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#FFE4E6">mesmo motor transacional (F04)</text>
+</g>
+<rect x="352" y="106" width="520" height="352" rx="16" fill="#12121B" stroke="#818CF8" stroke-width="1.7" stroke-dasharray="8,5"/>
+<rect x="370" y="118" width="180.4" height="19" rx="5" fill="#312E81"/><text x="460.2" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C7D2FE">API FASTIFY 5 + TS (:3001)</text>
+<g filter="url(#sh)">
+  <rect x="372" y="152" width="480" height="144" rx="11" fill="url(#cIndigo)" stroke="#6366F1" stroke-width="1.4"/>
+  <text x="388" y="175" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#A5B4FC">purchaseTicket (purchase.service.ts)</text>
+<text x="388" y="196.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">1. Abre transação SQL e trava linha do evento: SELECT ... FOR UPDATE</text>
+<text x="388" y="212.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">2. Conta ingressos ocupados (pending + confirmed) contra capacity</text>
+<text x="388" y="229.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">3. Se há vaga: insere ingresso pending + grava payment_jobs → HTTP 202</text>
+<text x="388" y="245.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">4. Se lotado: aborta e devolve HTTP 409 {"error": "sold_out"} (R07)</text>
+<text x="388" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E0E7FF">5. Eventos diferentes seguem em paralelo; mesmo evento serializado</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="372" y="314" width="480" height="126" rx="11" fill="url(#cMint)" stroke="#34D399" stroke-width="1.4"/>
+  <text x="388" y="337" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6EE7B7">gateway.worker.ts (Assíncrono)</text>
+<text x="388" y="358.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#D1FAE5">• Busca jobs vencidos com FOR UPDATE SKIP LOCKED (sobrevive a reinício)</text>
+<text x="388" y="374.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#D1FAE5">• Simula cartões: 0001 aprova 2-5s · 0002 recusa 2-5s</text>
+<text x="388" y="391.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#D1FAE5">  0003 aprova 30-40s · 0004 recusa 30-40s (R08)</text>
+<text x="388" y="407.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#D1FAE5">• Só altera ingresso se ainda pending E evento ainda published (R11)</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="922" y="120" width="324" height="328" rx="14" fill="url(#cZinc)" stroke="#34D399" stroke-width="1.6"/>
+<rect x="938" y="134" width="180.4" height="19" rx="5" fill="#064E3B"/><text x="1028.2" y="147" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6EE7B7">POSTGRESQL 16 · pg SEM ORM</text>
+  <text x="938" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#FAFAFA">Estado Transacional Único</text>
+<text x="938" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">• events (row lock em compra, edição,</text>
+<text x="938" y="215.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">  cancelamento, check-in e worker)</text>
+<text x="938" y="233.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">• tickets (código único + price_cents</text>
+<text x="938" y="250.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">  como snapshot do preço na compra)</text>
+<text x="938" y="268.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">• payment_jobs (decisão + execute_at)</text>
+<text x="938" y="285.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">• users (organizador A/B, participante)</text>
+<text x="938" y="303.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7"></text>
+<text x="938" y="320.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">Seed idempotente em ./scripts/up.sh</text>
+<text x="938" y="338.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E4E4E7">Banco isolado db-test em ./scripts/gates.sh</text>
+</g>
+<path d="M 302 188 L 368 188" stroke="#818CF8" stroke-width="2.2" fill="none" marker-end="url(#arrI)"/>
+<path d="M 302 368 C 330 368, 326 232, 368 232" stroke="#FB7185" stroke-width="2.2" fill="none" marker-end="url(#arrR)"/>
+<path d="M 852 220 L 918 220" stroke="#818CF8" stroke-width="2.2" fill="none" marker-end="url(#arrI)"/>
+<path d="M 852 376 L 918 376" stroke="#34D399" stroke-width="2.2" fill="none" marker-end="url(#arrM)"/>
+<rect x="34" y="486" width="1212" height="166" rx="14" fill="#11111A" stroke="#6366F1" stroke-width="1.4"/>
+<rect x="52" y="502" width="186.8" height="19" rx="5" fill="#312E81"/><text x="145.4" y="515" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C7D2FE">PROVA DE CONCORRÊNCIA · R07</text>
+<text x="278" y="516" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#FAFAFA">Rajada de 30 Compras Simultâneas para Evento com Lotação 5</text>
+<rect x="52" y="538" width="360" height="94" rx="10" fill="url(#cIndigo)" stroke="#818CF8" stroke-width="1.2"/>
+<text x="70" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#A5B4FC">30 reqs</text>
+<text x="190" y="566" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FAFAFA">Disparo concorrente</text>
+<text x="190" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#C7D2FE">Vitrine + API de parceiros</text>
+<text x="70" y="614" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#818CF8">Serializadas por SELECT ... FOR UPDATE</text>
+<path d="M 416 585 L 448 585" stroke="#34D399" stroke-width="2.2" fill="none" marker-end="url(#arrM)"/>
+<rect x="454" y="538" width="366" height="94" rx="10" fill="url(#cMint)" stroke="#34D399" stroke-width="1.3"/>
+<text x="472" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#34D399">5 × 202</text>
+<text x="598" y="566" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FAFAFA">Ingressos aceitos (pending)</text>
+<text x="598" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#A7F3D0">Exatamente igual à lotação (5)</text>
+<text x="472" y="614" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#6EE7B7">payment_jobs agendados na mesma transação</text>
+<path d="M 824 585 L 856 585" stroke="#FB7185" stroke-width="2.2" fill="none" marker-end="url(#arrR)"/>
+<rect x="862" y="538" width="366" height="94" rx="10" fill="url(#cRose)" stroke="#FB7185" stroke-width="1.3"/>
+<text x="880" y="576" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#FB7185">25 × 409</text>
+<text x="1024" y="566" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FAFAFA">Recusadas sem race</text>
+<text x="1024" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#FECDD3">Payload {"error":"sold_out"}</text>
+<text x="880" y="614" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#FDA4AF">Zero overbooking · Zero venda dupla</text>
+</svg>
