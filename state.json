@@ -12,8 +12,8 @@
       "id": "F02",
       "name": "gestao-de-eventos-e-vitrine",
       "wave": 2,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F02-gestao-de-eventos-e-vitrine/evaluations/eval-02.md"
     },
     {
       "id": "F03",
