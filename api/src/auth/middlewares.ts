@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { config } from '../config.js';
 import { AuthUser, verifyAuthToken } from './jwt.js';
@@ -46,13 +47,19 @@ export async function requireOrganizer(
   request.authUser = user;
 }
 
+function sameKey(received: string, expected: string): boolean {
+  const a = Buffer.from(received);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export async function requirePartnerApiKey(
   request: FastifyRequest,
   reply: FastifyReply
 ): Promise<void> {
   const rawKey = request.headers['x-api-key'];
   const key = Array.isArray(rawKey) ? rawKey[0] : rawKey;
-  if (!key || key !== config.partnerApiKey) {
+  if (!key || !sameKey(key, config.partnerApiKey)) {
     reply.code(401).send({ error: 'unauthorized' });
     return;
   }

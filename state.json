@@ -40,8 +40,8 @@
       "id": "F06",
       "name": "cancelamento-de-eventos",
       "wave": 5,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F06-cancelamento-de-eventos/evaluations/eval-01.md"
     }
   ]
 }
