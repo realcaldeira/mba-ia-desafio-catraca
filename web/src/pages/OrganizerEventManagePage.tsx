@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { EventCheckinForm } from '../components/EventCheckinForm';
+import { EventDashboardData, EventDashboardPanel } from '../components/EventDashboardPanel';
 import {
   ApiError,
   apiRequest,
@@ -17,6 +19,8 @@ export function OrganizerEventManagePage() {
   const [event, setEvent] = useState<OrganizerEvent | null>(null);
   const [loading, setLoading] = useState(true);
   const [accessDenied, setAccessDenied] = useState(false);
+  const [dashboard, setDashboard] = useState<EventDashboardData | null>(null);
+  const [dashboardError, setDashboardError] = useState<string | null>(null);
 
   const [name, setName] = useState('');
   const [startsAt, setStartsAt] = useState('');
@@ -35,6 +39,19 @@ export function OrganizerEventManagePage() {
     setPrice(formatCentsForInput(ev.priceCents));
   }
 
+  async function loadDashboard() {
+    if (!eventId) return;
+    try {
+      const data = await apiRequest<EventDashboardData>(
+        `/api/organizer/events/${eventId}/dashboard`
+      );
+      setDashboard(data);
+      setDashboardError(null);
+    } catch {
+      setDashboardError('Não foi possível carregar o painel do evento.');
+    }
+  }
+
   async function loadEvent() {
     if (!eventId) return;
     try {
@@ -44,6 +61,7 @@ export function OrganizerEventManagePage() {
       setEvent(res.event);
       syncForm(res.event);
       setAccessDenied(false);
+      await loadDashboard();
     } catch {
       setEvent(null);
       setAccessDenied(true);
@@ -78,6 +96,7 @@ export function OrganizerEventManagePage() {
       );
       setEvent(res.event);
       setSuccess('Evento publicado na vitrine.');
+      await loadDashboard();
     } catch {
       setError('Não foi possível publicar o evento.');
     }
@@ -112,6 +131,7 @@ export function OrganizerEventManagePage() {
       setEvent(res.event);
       syncForm(res.event);
       setSuccess('Alterações salvas.');
+      await loadDashboard();
     } catch (err) {
       if (err instanceof ApiError && err.code === 'capacity_below_occupied') {
         setError('A lotação não pode ficar menor que as vagas já ocupadas.');
@@ -143,6 +163,10 @@ export function OrganizerEventManagePage() {
           </button>
         )}
       </div>
+
+      <EventDashboardPanel dashboard={dashboard} error={dashboardError} />
+
+      <EventCheckinForm eventId={event.id} onCheckedIn={loadDashboard} />
 
       {event.status !== 'cancelled' && (
         <div className="card">
