@@ -19,8 +19,8 @@
       "id": "F03",
       "name": "compras-gateway-e-concorrencia",
       "wave": 3,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F03-compras-gateway-e-concorrencia/evaluations/eval-01.md"
     },
     {
       "id": "F04",
