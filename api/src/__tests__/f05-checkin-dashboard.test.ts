@@ -125,7 +125,7 @@ async function isCheckedIn(ticketId: string): Promise<boolean> {
   return res.rows[0].checked_in;
 }
 
-describe.skip('F05 - Check-in e Painel do Evento', () => {
+describe('F05 - Check-in e Painel do Evento', () => {
   const app = buildApp();
   const worker = new GatewayWorker();
 
