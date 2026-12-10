@@ -26,15 +26,15 @@
       "id": "F04",
       "name": "api-de-parceiros",
       "wave": 4,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F04-api-de-parceiros/evaluations/eval-01.md"
     },
     {
       "id": "F05",
       "name": "checkin-e-painel",
       "wave": 4,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F05-checkin-e-painel/evaluations/eval-01.md"
     },
     {
       "id": "F06",
