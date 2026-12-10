@@ -6,7 +6,7 @@ Expor o contrato HTTP fixo para sistemas parceiros autenticados por `X-Api-Key`,
 ## Decisões Técnicas
 1. **Escopo encapsulado (`api/src/routes/partner.routes.ts`)**:
    - Plugin Fastify registrado no `api/src/app.ts`.
-   - Hook `preHandler: requirePartnerApiKey` em todas as 3 rotas, respondendo `401 {"error":"unauthorized"}` quando `X-Api-Key` está ausente ou incorreto.
+   - Hook `onRequest: requirePartnerApiKey` em todas as 3 rotas, respondendo `401 {"error":"unauthorized"}` quando `X-Api-Key` está ausente ou incorreto. Como roda antes do parse do corpo, requisição sem chave ou com chave errada recebe `401` mesmo com JSON malformado.
    - `setErrorHandler` próprio no escopo do plugin para garantir que JSON malformado ou erros de validação retornem exatamente `422 {"error":"invalid_request"}`.
 2. **Rotas**:
    - `GET /api/partner/events`:
