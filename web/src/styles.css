@@ -121,3 +121,17 @@ body {
   font-weight: 600;
   background: #e4e4e7;
 }
+
+.cancel-area {
+  margin-top: 12px;
+}
+
+.cancel-confirm-text {
+  margin: 0;
+}
+
+.cancel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
