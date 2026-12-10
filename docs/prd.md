@@ -179,3 +179,4 @@ flowchart LR
 - Auto-cadastro de organizador pelo produto (apenas via seed).
 - Compra de múltiplos ingressos em uma única transação, mapa de assentos numerados, cancelamento ou transferência de ingresso pelo participante.
 - Atualização em tempo real por WebSocket/SSE (recarregar a página ou reconsultar a API basta).
+- Fuso horário por evento: a data é digitada e exibida no fuso do navegador e gravada em UTC, sem conversão por região.
