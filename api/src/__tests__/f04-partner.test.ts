@@ -92,7 +92,7 @@ async function listPartnerEvents(
   return res.json();
 }
 
-describe.skip('F04 - API de Parceiros', () => {
+describe('F04 - API de Parceiros', () => {
   const app = buildApp();
 
   beforeAll(async () => {
@@ -165,10 +165,27 @@ describe.skip('F04 - API de Parceiros', () => {
       }
     }
 
-    const ticketsBefore = await pool.query<{ total: number }>(
+    const cookieA = await loginAs(app, 'org-a@catraca.local', 'SenhaOrgA123!');
+    const eventId = await createEvent(app, cookieA, {
+      name: 'Evento Sem Chave',
+      capacity: 5,
+      publish: true
+    });
+    for (const keyHeader of [{}, { 'x-api-key': 'invalida' }]) {
+      const res = await app.inject({
+        method: 'POST',
+        url: `/api/partner/events/${eventId}/purchases`,
+        headers: keyHeader,
+        payload: VALID_PURCHASE
+      });
+      expect(res.statusCode).toBe(401);
+      expect(res.json()).toEqual({ error: 'unauthorized' });
+    }
+
+    const tickets = await pool.query<{ total: number }>(
       'SELECT COUNT(*)::int AS total FROM tickets'
     );
-    expect(ticketsBefore.rows[0].total).toBe(0);
+    expect(tickets.rows[0].total).toBe(0);
   });
 
   it('lista so publicados com o contrato fixo e mostra o rascunho apos publicar (F04-C2, R02, R05, CF-05)', async () => {
