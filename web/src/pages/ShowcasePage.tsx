@@ -15,10 +15,12 @@ export interface PublicEvent {
 export function ShowcasePage() {
   const [events, setEvents] = useState<PublicEvent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     apiRequest<{ events: PublicEvent[] }>('/api/events')
       .then((res) => setEvents(res.events))
+      .catch(() => setLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -27,6 +29,10 @@ export function ShowcasePage() {
       <h1>Eventos disponíveis</h1>
       {loading ? (
         <p>Carregando eventos...</p>
+      ) : loadFailed ? (
+        <div className="alert-error">
+          Não foi possível carregar os eventos. Recarregue a página para tentar de novo.
+        </div>
       ) : events.length === 0 ? (
         <div className="card">
           <p>Nenhum evento publicado no momento.</p>
