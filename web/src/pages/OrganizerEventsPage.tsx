@@ -30,10 +30,16 @@ export function OrganizerEventsPage() {
   const [price, setPrice] = useState('50,00');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [listError, setListError] = useState<string | null>(null);
 
   async function loadEvents() {
-    const res = await apiRequest<{ events: OrganizerEvent[] }>('/api/organizer/events');
-    setEvents(res.events);
+    try {
+      const res = await apiRequest<{ events: OrganizerEvent[] }>('/api/organizer/events');
+      setEvents(res.events);
+      setListError(null);
+    } catch {
+      setListError('Não foi possível carregar seus eventos. Recarregue a página para tentar de novo.');
+    }
   }
 
   useEffect(() => {
@@ -147,7 +153,8 @@ export function OrganizerEventsPage() {
       </div>
 
       <h2>Meus eventos</h2>
-      {events.length === 0 ? (
+      {listError && <div className="alert-error">{listError}</div>}
+      {events.length === 0 && !listError ? (
         <div className="card">
           <p>Você ainda não criou nenhum evento.</p>
         </div>

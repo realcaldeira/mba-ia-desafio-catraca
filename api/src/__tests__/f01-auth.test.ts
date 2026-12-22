@@ -43,6 +43,20 @@ describe('F01 - Identidade e Acesso', () => {
     }
   });
 
+  it('cadastros simultaneos com o mesmo e-mail: um 201 e o outro 409', async () => {
+    const register = () =>
+      app.inject({
+        method: 'POST',
+        url: '/api/auth/register',
+        payload: { name: 'Maria', email: 'corrida@example.com', password: 'password123' }
+      });
+
+    const responses = await Promise.all([register(), register()]);
+    expect(responses.map((res) => res.statusCode).sort()).toEqual([201, 409]);
+    const conflict = responses.find((res) => res.statusCode === 409);
+    expect(conflict?.json()).toEqual({ error: 'email_already_exists' });
+  });
+
   it('cadastra novo participante, autentica e bloqueia area de organizador (R13)', async () => {
     const registerRes = await app.inject({
       method: 'POST',

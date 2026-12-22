@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isUniqueViolation } from '../db/errors.js';
 import { pool } from '../db/pool.js';
 import { generateId, generateTicketCode } from '../utils/ids.js';
 import { DomainError, EventStatus } from './event.service.js';
@@ -46,15 +47,6 @@ const purchaseInputSchema = z.object({
   buyerEmail: z.string().trim().email(),
   cardNumber: z.string().regex(/^\d{16}$/)
 });
-
-function isUniqueViolation(err: unknown): boolean {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    (err as { code?: string }).code === '23505'
-  );
-}
 
 export async function purchaseTicket(
   input: PurchaseInput

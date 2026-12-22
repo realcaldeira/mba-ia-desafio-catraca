@@ -54,10 +54,13 @@ export function formatCentsForInput(cents: number): string {
 
 export function parseBrlInputToCents(raw: string): number {
   const cleaned = raw.replace(/R\$/gi, '').trim();
-  const normalized =
-    cleaned.includes(',') && cleaned.includes('.')
-      ? cleaned.replace(/\./g, '').replace(',', '.')
-      : cleaned.replace(',', '.');
+  // "1.500" é mil e quinhentos; "50.00" continua sendo cinquenta reais.
+  const dotIsThousandsSeparator =
+    (cleaned.includes(',') && cleaned.includes('.')) ||
+    /^[1-9]\d{0,2}(\.\d{3})+$/.test(cleaned);
+  const normalized = dotIsThousandsSeparator
+    ? cleaned.replace(/\./g, '').replace(',', '.')
+    : cleaned.replace(',', '.');
   const num = Number(normalized);
   if (!Number.isFinite(num) || num <= 0) {
     return 0;
