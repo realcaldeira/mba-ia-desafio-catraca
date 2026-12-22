@@ -123,6 +123,28 @@ describe('F02 - Gestao de Eventos e Vitrine', () => {
     });
     expect(badPrice.statusCode).toBe(422);
 
+    // Acima do INTEGER do PostgreSQL: 422 da validação, não 500 do banco.
+    for (const [field, error] of [
+      ['capacity', 'invalid_capacity'],
+      ['priceCents', 'invalid_price']
+    ] as const) {
+      const overflow = await app.inject({
+        method: 'POST',
+        url: '/api/organizer/events',
+        cookies: { catraca_token: cookieA },
+        payload: {
+          name: 'Numero Gigante',
+          startsAt: futureIso(10),
+          location: 'Bar',
+          capacity: 10,
+          priceCents: 5000,
+          [field]: 2_147_483_648
+        }
+      });
+      expect(overflow.statusCode).toBe(422);
+      expect(overflow.json()).toEqual({ error });
+    }
+
     const created = await app.inject({
       method: 'POST',
       url: '/api/organizer/events',

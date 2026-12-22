@@ -58,14 +58,25 @@ export class DomainError extends Error {
   }
 }
 
+// Limite do tipo INTEGER do PostgreSQL, usado em capacity e price_cents.
+const MAX_PG_INTEGER = 2_147_483_647;
+
 function validateEventInput(input: EventInput): Date {
   if (!input.name.trim() || !input.location.trim()) {
     throw new DomainError(422, 'invalid_request');
   }
-  if (!Number.isInteger(input.capacity) || input.capacity < 1) {
+  if (
+    !Number.isInteger(input.capacity) ||
+    input.capacity < 1 ||
+    input.capacity > MAX_PG_INTEGER
+  ) {
     throw new DomainError(422, 'invalid_capacity');
   }
-  if (!Number.isInteger(input.priceCents) || input.priceCents <= 0) {
+  if (
+    !Number.isInteger(input.priceCents) ||
+    input.priceCents <= 0 ||
+    input.priceCents > MAX_PG_INTEGER
+  ) {
     throw new DomainError(422, 'invalid_price');
   }
   const parsedDate = new Date(input.startsAt);

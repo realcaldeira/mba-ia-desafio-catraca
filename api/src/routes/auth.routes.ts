@@ -3,6 +3,7 @@ import { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { AuthUser, signAuthToken } from '../auth/jwt.js';
 import { AUTH_COOKIE_NAME, requireAuth } from '../auth/middlewares.js';
+import { isUniqueViolation } from '../db/errors.js';
 import { pool } from '../db/pool.js';
 import { generateId } from '../utils/ids.js';
 
@@ -46,10 +47,18 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     };
     const passwordHash = await bcrypt.hash(parsed.data.password, 10);
 
-    await pool.query(
-      `INSERT INTO users (id, name, email, password_hash, role) VALUES ($1, $2, $3, $4, $5)`,
-      [user.id, user.name, user.email, passwordHash, user.role]
-    );
+    try {
+      await pool.query(
+        `INSERT INTO users (id, name, email, password_hash, role) VALUES ($1, $2, $3, $4, $5)`,
+        [user.id, user.name, user.email, passwordHash, user.role]
+      );
+    } catch (err) {
+      // Dois cadastros simultâneos passam pelo SELECT acima; o UNIQUE decide.
+      if (isUniqueViolation(err)) {
+        return reply.code(409).send({ error: 'email_already_exists' });
+      }
+      throw err;
+    }
 
     const token = signAuthToken(user);
     return reply.setCookie(AUTH_COOKIE_NAME, token, COOKIE_OPTIONS).code(201).send({ user });
